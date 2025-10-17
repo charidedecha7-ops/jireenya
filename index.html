@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Discover the Beauty of Ethiopia</title>
+  <meta name="description" content="Discover Ethiopia — its culture, history, nature and famous places like Lalibela, Axum, Bale Mountains and the Omo Valley." />
+
+  <!-- ====== Styles (modern, responsive, Ethiopian palette) ====== -->
+  <style>
+    /* Palette: green (#0f9d58), yellow (#ffd54a), red (#d9480f), blue accent (#1e88e5) */
+    :root{
+      --green: #0f9d58;
+      --yellow: #ffd54a;
+      --red: #d9480f;
+      --blue: #1e88e5;
+      --bg: #f6fbff;
+      --card: #ffffff;
+      --muted: #51606a;
+      --glass: rgba(15,157,88,0.06);
+      --radius: 14px;
+      --shadow-sm: 0 6px 18px rgba(12,18,40,0.06);
+      --max-width: 1200px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #f0f8ff 0%, var(--bg) 100%);
+      color:#0b1720;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    .wrap{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:28px;
+    }
+
+    /* Header */
+    header.site-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .logo{
+      display:flex;align-items:center;gap:12px;font-weight:700;
+    }
+    .logo .mark{
+      width:48px;height:48px;border-radius:10px;
+      background:linear-gradient(135deg,var(--green),var(--yellow));
+      display:flex;align-items:center;justify-content:center;color:white;font-size:18px;box-shadow:var(--shadow-sm);
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{
+      text-decoration:none;color:var(--muted);font-weight:600;padding:8px 12px;border-radius:10px;
+    }
+    nav a.btn-primary{
+      background:linear-gradient(90deg,var(--green),var(--blue));
+      color:white;box-shadow:0 8px 20px rgba(14,118,82,0.12);
+    }
+
+    /* Hero */
+    .hero{
+      border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr;align-items:center;
+      box-shadow: 0 18px 48px rgba(17,24,39,0.08);margin-bottom:26px;
+    }
+    .hero .bg{
+      background-image: url('https://images.unsplash.com/photo-1505765057330-71b0f9a1a7d4?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=7eadc7d66a0fb6f1a1ca1c6b2a9a29e7');
+      background-size:cover;background-position:center;
+      min-height:340px;display:flex;align-items:center;
+      position:relative;padding:40px;
+    }
+    .hero .overlay{
+      position:absolute;inset:0;background:linear-gradient(180deg, rgba(7,19,30,0.2) 10%, rgba(7,19,30,0.06) 60%);
+    }
+    .hero-content{
+      position:relative;z-index:2;max-width:900px;color:white;margin-left:24px;
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .hero h1{font-size:34px;margin:0;letter-spacing:-0.4px}
+    .hero p.lead{margin:0;font-size:16px;opacity:0.95;max-width:720px}
+    .hero .cta{
+      display:flex;gap:12px;margin-top:12px;align-items:center;
+    }
+    .btn{
+      padding:10px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;
+    }
+    .btn-cta{
+      background:linear-gradient(90deg,var(--yellow),var(--red));
+      color:#08121a;box-shadow:0 10px 30px rgba(217,72,15,0.12);
+    }
+    .btn-ghost{background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.12)}
+
+    /* Main sections layout */
+    main{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:18px}
+    @media (max-width:980px){ main{grid-template-columns:1fr} .hero h1{font-size:28px} }
+
+    /* About */
+    .about{
+      background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow-sm);display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;
+    }
+    .about img{width:100%;border-radius:10px;object-fit:cover;height:220px}
+    .about .text small{color:var(--muted);font-weight:700}
+    .about h2{margin:8px 0 8px 0}
+    .about p{margin:0;color:var(--muted)}
+
+    @media (max-width:720px){ .about{grid-template-columns:1fr; } .about img{height:180px} }
+
+    /* Culture section */
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .section-title h3{margin:0}
+    .culture{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    }
+    .card{
+      background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow-sm);
+      transition:transform .28s ease, box-shadow .28s ease;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(12,18,40,0.08)}
+    .culture .icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:white;margin-bottom:10px}
+
+    /* tourism grid */
+    .tourism{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+    }
+    .tourism .place{
+      display:block;padding:0;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:var(--shadow-sm);
+    }
+    .place img{width:100%;height:150px;object-fit:cover;display:block}
+    .place .info{padding:12px}
+    .place h4{margin:0 0 6px 0}
+    .place p{margin:0;color:var(--muted);font-size:14px}
+
+    @media (max-width:900px){ .culture{grid-template-columns:repeat(2,1fr)} .tourism{grid-template-columns:1fr} }
+    @media (max-width:520px){ .culture{grid-template-columns:1fr} }
+
+    /* facts + map sidebar */
+    aside.sidebar{display:flex;flex-direction:column;gap:12px}
+    .facts{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow-sm)}
+    .facts ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .facts li{background:linear-gradient(180deg, rgba(14,136,117,0.04), transparent);padding:10px;border-radius:8px;font-weight:700;color:var(--muted)}
+    .map{height:220px;border-radius:12px;overflow:hidden;border:1px solid rgba(12,18,40,0.04)}
+
+    /* footer */
+    footer.site-footer{display:flex;justify-content:space-between;align-items:center;padding:18px;margin-top:20px;border-radius:12px;background:linear-gradient(180deg, rgba(12,18,40,0.02), transparent)}
+    .socials{display:flex;gap:10px}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:white;border:1px solid rgba(10,10,10,0.03);text-decoration:none;color:var(--muted)}
+    .made{font-size:14px;color:var(--muted);font-weight:600}
+
+    /* subtle reveal animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,.9,.2,1)}
+    .reveal.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="logo" aria-hidden="true">
+        <div class="mark">ET</div>
+        <div>
+          <div style="font-size:14px">Discover Ethiopia</div>
+          <div style="font-size:12px;color:var(--muted)">Culture • Nature • Heritage</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#culture">Culture</a>
+        <a href="#tourism">Tourism</a>
+        <a href="#facts" class="btn-primary">Explore</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="bg" role="img" aria-label="Ethiopia landscape">
+        <div class="overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1 id="hero-title">Discover the Beauty of Ethiopia</h1>
+          <p class="lead">From the rock-hewn churches of Lalibela to the rolling highlands, Ethiopia blends ancient history, vibrant culture, and breathtaking landscapes.</p>
+          <div class="cta">
+            <button class="btn btn-cta" id="scrollBtn">Learn More</button>
+            <button class="btn btn-ghost" onclick="window.open('https://en.wikipedia.org/wiki/Ethiopia','_blank')">Read on Wikipedia</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main -->
+    <main>
+      <section>
+        <!-- About -->
+        <article id="about" class="about reveal">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=3c62d9d1415a3b5d0b3f68d1b8a3b4b0" alt="Ethiopian highlands" />
+          <div class="text">
+            <small>About Ethiopia</small>
+            <h2>Land of ancient civilizations & natural wonder</h2>
+            <p>
+              Ethiopia is located in the Horn of Africa. It is one of the oldest nations on Earth with a history that includes the ancient kingdoms of Aksum and Lalibela's rock-cut churches.
+              Today Ethiopia is a mosaic of more than 80 ethnic groups, dozens of languages, unmatched coffee traditions, and dramatic landscapes ranging from high plateaus to the Danakil Depression.
+            </p>
+          </div>
+        </article>
+
+        <!-- Culture -->
+        <section id="culture" style="margin-top:18px">
+          <div class="section-title">
+            <h3>Culture & Traditions</h3>
+            <div style="flex:1"></div>
+          </div>
+
+          <div class="culture">
+            <div class="card reveal">
+              <div class="icon" style="background:linear-gradient(90deg,var(--red),var(--yellow))">☕</div>
+              <h4>Coffee Ceremony</h4>
+              <p style="color:var(--muted)">Ethiopia's coffee ceremony is a social ritual symbolizing hospitality. Fresh beans are roasted, ground and brewed in front of guests.</p>
+            </div>
+
+            <div class="card reveal">
+              <div class="icon" style="background:linear-gradient(90deg,var(--green),var(--blue))">🎶</div>
+              <h4>Music & Dance</h4>
+              <p style="color:var(--muted)">Traditional melodies, unique instruments like the krar and masenqo, and regional dances are central to community life and celebrations.</p>
+            </div>
+
+            <div class="card reveal">
+              <div class="icon" style="background:linear-gradient(90deg,var(--blue),var(--red))">🎉</div>
+              <h4>Festivals</h4>
+              <p style="color:var(--muted)">Timkat (Epiphany) and Meskel are vibrant religious festivals featuring processions, music, and colorful garments.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tourism -->
+        <section id="tourism" style="margin-top:18px">
+          <div class="section-title">
+            <h3>Top Places to Visit</h3>
+            <div style="flex:1"></div>
+          </div>
+
+          <div class="tourism">
+            <a class="place reveal" href="#" aria-label="Lalibela">
+              <img src="https://images.unsplash.com/photo-1541872703-4ab2d6b1d37a?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=e2d1a6c3b9f2f7a5a8b4d9a3f2c1a6b4" alt="Lalibela rock churches" />
+              <div class="info">
+                <h4>Lalibela</h4>
+                <p>UNESCO rock-hewn churches carved in the 12th century — a spiritual pilgrimage site.</p>
+              </div>
+            </a>
+
+            <a class="place reveal" href="#" aria-label="Axum">
+              <img src="https://images.unsplash.com/photo-1547721064-da6cfb341d50?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=0b3d4f6a1b4d7c4b8c2a1f5e6b2a7f5a" alt="Axum obelisk" />
+              <div class="info">
+                <h4>Axum</h4>
+                <p>Ancient capital of the Aksumite Kingdom — obelisks, royal tombs, and long historical legacy.</p>
+              </div>
+            </a>
+
+            <a class="place reveal" href="#" aria-label="Bale Mountains">
+              <img src="https://images.unsplash.com/photo-1502784444185-1b1f5b38a3c0?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=9a1a8ea6d106b3b4e2a9f7c6b3e8a7c1" alt="Bale Mountains" />
+              <div class="info">
+                <h4>Bale Mountains</h4>
+                <p>High-altitude plateaus and endemic wildlife — perfect for trekking and eco-adventures.</p>
+              </div>
+            </a>
+
+            <a class="place reveal" href="#" aria-label="Omo Valley">
+              <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=ecf8e2dcb6b3b7d5d1a9f5b2c1a7e6d9" alt="Omo Valley" />
+              <div class="info">
+                <h4>Omo Valley</h4>
+                <p>Home to diverse indigenous tribes and unique cultural practices — a window into ancient lifeways.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+      </section>
+
+      <!-- Sidebar: facts + map -->
+      <aside class="sidebar">
+        <div id="facts" class="facts reveal" aria-labelledby="factsHeading">
+          <h4 id="factsHeading">Quick Facts</h4>
+          <ul>
+            <li><strong>Capital:</strong> Addis Ababa</li>
+            <li><strong>Population:</strong> ~120M (est.)</li>
+            <li><strong>Languages:</strong> Amharic, Oromo, Tigrinya & 80+</li>
+            <li><strong>Currency:</strong> Ethiopian Birr (ETB)</li>
+          </ul>
+          <p style="margin-top:10px;color:var(--muted);font-size:13px">Ethiopia is the origin of coffee and has a recorded history spanning millennia.</p>
+        </div>
+
+        <div class="map reveal">
+          <!-- Optional embedded map: replace src if desired. This uses Google Maps embed; requires internet. -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126207.86413684121!2d38.67263101442452!3d8.980603201208833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b8530d9a9f2f9%3A0x6b9f2e934d3b5d83!2sAddis%20Ababa!5e0!3m2!1sen!2set!4v1697040000000!5m2!1sen!2set"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Ethiopia"></iframe>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer reveal" role="contentinfo">
+      <div class="made">Made with ❤️ in Ethiopia • © <span id="year"></span></div>
+      <div class="socials" aria-label="Social links">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+          <!-- FB icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.35 2 1.88 6.48 1.88 12.07 1.88 17.09 5.88 21.12 10.66 21.96v-7H8.53v-3h2.13V9.2c0-2.1 1.26-3.26 3.19-3.26.92 0 1.87.16 1.87.16v2.06h-1.06c-1.05 0-1.37.66-1.37 1.35v1.6h2.32l-.37 3h-1.95v7C18.12 21.12 22 17.09 22 12.07z" fill="#51606A"/></svg>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5z" stroke="#51606A" stroke-width="1.3" fill="none"/><path d="M12 8.3a3.7 3.7 0 100 7.4 3.7 3.7 0 000-7.4z" stroke="#51606A" stroke-width="1.3" fill="none"/></svg>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" aria-label="Twitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 5.92c-.62.28-1.28.47-1.98.56.71-.42 1.25-1.07 1.51-1.86-.66.4-1.4.69-2.19.85A3.1 3.1 0 0015.5 4c-1.7 0-3.08 1.37-3.08 3.06 0 .24.03.48.08.71-2.56-.13-4.82-1.36-6.34-3.24-.27.46-.42 1-.42 1.6 0 1.1.56 2.07 1.42 2.63-.52-.02-1.01-.16-1.44-.4v.04c0 1.55 1.1 2.84 2.56 3.14-.27.07-.55.11-.84.11-.2 0-.39-.02-.58-.06.39 1.2 1.51 2.07 2.84 2.09A6.23 6.23 0 012 19.54c1.7 1.09 3.72 1.74 5.89 1.74 7.06 0 10.92-5.86 10.92-10.93v-.5c.75-.54 1.4-1.2 1.92-1.96-.69.31-1.43.51-2.2.6z" fill="#51606A"/></svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ====== JavaScript: smooth scroll, reveal on scroll, small interactions ====== -->
+  <script>
+    // Insert current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for "Learn More" (hero) button
+    document.getElementById('scrollBtn').addEventListener('click', () => {
+      const target = document.getElementById('about');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // IntersectionObserver for reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Basic keyboard accessibility: focus visible style via JS toggle (optional)
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Tab') document.body.classList.add('user-is-tabbing');
+    }, { once: true });
+
+    // Optional: small hover tilt effect for places (purely visual)
+    document.querySelectorAll('.place').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateX(${ -y * 3 }deg) rotateY(${ x * 6 }deg) translateZ(0)`;
+      });
+      card.addEventListener('mouseleave', () => card.style.transform = '');
+    });
+  </script>
+</body>
+</html>
